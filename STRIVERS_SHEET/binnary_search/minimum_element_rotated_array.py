@@ -16,3 +16,14 @@ Output: 1
 
 Explanation:Here, the element 1 is the minimum element in the array
 """
+def find_minimum_element(arr):
+    l=0
+    r=len(arr)-1
+    while l<r:
+        mid=(l+r)//2
+        if arr[mid]>arr[r]:
+            l=mid+1
+        elif arr[mid]<=arr[r]:
+            r=mid
+    return arr[l]
+print(find_minimum_element([4,5,6,7,0,1,2,3]))
